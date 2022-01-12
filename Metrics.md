@@ -1,9 +1,5 @@
-**{DOCUMENTATION IN PROGRESS}**
-
 # Metrics
-[]
-
-You can check the list of available metrics by accessing `/actuator/metrics`.
+The service provides an endpoint to access the metrics of the service. You can check the list of available metrics by accessing `/actuator/metrics`.
 
 Then you can access a specific metric by appending it's name to the previous endpoint. For example:
 - **Uptime:** `actuator/metrics/process.uptime`
@@ -26,7 +22,15 @@ scrape_configs:
       - targets: ["localhost:8080"] # Replace with corresponding address and port
 ```
 
+If you've done this correctly, you should be able to see that the process is us up in the prometheus targets through the dashboard:
+[dasboard target]
+
+
 ### System uptime
+You can get the current system uptime by doing the query `process_uptime_seconds`
 ### Memory Used
+You can get the current total memory used by doing the query `sum(jvm_memory_used_bytes)`
 ### Memory Free
+You can get the current total free memory by doing a query that subtracts the current memory used by the total available memory `sum(jvm_memory_max_bytes)-sum(jvm_memory_used_bytes)`
 ### Redirection Time
+You can get the total redirection time in a specific time range by doing `rate(redirection_time_seconds_sum[15s])`. This will get the total redirection time of all redirections that occured in a range of 15 seconds, you can change the time but keep in mind that if it's lower than the scrape interval the results will be limited by the scrape interval.
