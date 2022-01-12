@@ -36,7 +36,7 @@ You can get the current total memory used by doing the query `sum(jvm_memory_use
 
 ### Memory Free
 You can get the current total free memory by doing a query that subtracts the current memory used by the total available memory `sum(jvm_memory_max_bytes)-sum(jvm_memory_used_bytes)`
-![]()
+![Memory Free](https://raw.githubusercontent.com/iksopo/urlshortener/d1c320cf38423a5fd763c62a4fd20a8a9fa90ec0/img/memoryFree.png)
 
 ### Redirection Time
 You can get the total redirection time in a specific time range by doing `rate(redirection_time_seconds_sum[15s])`. This will get the total redirection time of all redirections that occured in a range of 15 seconds, you can change the time but keep in mind that if it's lower than the scrape interval the results will be limited by the scrape interval.
